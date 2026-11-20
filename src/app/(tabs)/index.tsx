@@ -6,7 +6,7 @@ import { request } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { getLanguage, t, tn, useLayout } from '../../lib/i18n';
 import type { Day, DayLesson } from '../../lib/types';
-import { Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T } from '../../components/ui';
+import { Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T, WeekBadge } from '../../components/ui';
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (date: string, n: number) => {
@@ -61,7 +61,11 @@ const LessonCard: React.FC<{ lesson: DayLesson; date: string; isToday: boolean; 
                 {lesson.subject.name}
               </T>
             </Row>
-            {highlight ? <Pill label={highlight} color="#fff" bg={colors.primary} /> : null}
+            {highlight ? (
+              <Pill label={highlight} color="#fff" bg={colors.primary} />
+            ) : lesson.week !== 'EVERY' ? (
+              <WeekBadge week={lesson.week} label={t('Week {w}', { w: lesson.week })} />
+            ) : null}
           </Row>
           <Row gap={12}>
             {lesson.classroom && (
@@ -137,10 +141,14 @@ export default function TodayScreen() {
               {longDate(date)}
             </T>
             {data && (
-              <T size={12} muted style={{ textAlign: 'center' }}>
-                {t('Week {w}', { w: data.week })}
-                {date === today ? ` · ${t('today')}` : ''}
-              </T>
+              <View style={{ alignItems: 'center', gap: 2, marginTop: 4 }}>
+                <WeekBadge week={data.week} label={t('Week {w}', { w: data.week })} />
+                {date === today && (
+                  <T size={12} muted style={{ textAlign: 'center' }}>
+                    {t('today')}
+                  </T>
+                )}
+              </View>
             )}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={t('Next day')} onPress={() => setDate(addDays(date, 1))} hitSlop={10}>

@@ -100,6 +100,21 @@ export const Pill: React.FC<{ label: string; color: string; bg: string }> = ({ l
   </View>
 );
 
+/** Week A or B, always in the same colours (A green, B violet) as the desktop app. */
+export const WeekBadge: React.FC<{ week: 'A' | 'B'; label?: string }> = ({ week, label }) => (
+  <View
+    style={{
+      backgroundColor: week === 'A' ? '#D1FAE5' : '#EDE9FE',
+      borderRadius: 999,
+      paddingHorizontal: 12,
+      paddingVertical: 4,
+      alignSelf: 'center',
+    }}
+  >
+    <Text style={{ color: week === 'A' ? '#065F46' : '#5B21B6', fontWeight: '800', fontSize: 13 }}>{label ?? week}</Text>
+  </View>
+);
+
 export const Button: React.FC<{ title: string; onPress: () => void; disabled?: boolean; busy?: boolean; kind?: 'primary' | 'plain' | 'danger' }> = ({
   title,
   onPress,
