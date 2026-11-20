@@ -31,6 +31,8 @@ export interface Day {
   date: string;
   week: 'A' | 'B';
   isToday: boolean;
+  /** false until the school publishes its timetable from the desktop app */
+  published: boolean;
   lessons: DayLesson[];
 }
 

@@ -102,4 +102,5 @@ export const fr: Record<string, string> = {
   'Lab benches (SVT)': 'Paillasses (SVT)',
   'Sports ground / gym': 'Terrain de sport / gymnase',
   'Technology workshop': 'Atelier de technologie',
+  'The school has not published the timetable yet. It appears here as soon as it does.': "L'établissement n'a pas encore publié l'emploi du temps. Il apparaîtra ici dès qu'il le fera.",
 };

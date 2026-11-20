@@ -173,7 +173,9 @@ export default function TodayScreen() {
               {tn(lessons.length, '{n} lesson this day', '{n} lessons this day')}
             </T>
           )}
-          {lessons.length === 0 ? (
+          {!data.published ? (
+            <Empty text={t('The school has not published the timetable yet. It appears here as soon as it does.')} />
+          ) : lessons.length === 0 ? (
             <Empty text={t('No lessons this day.')} />
           ) : (
             lessons.filter((l) => l.id !== top?.id).map((l) => <LessonCard key={l.id} lesson={l} date={date} isToday={data.isToday} />)

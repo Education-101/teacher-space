@@ -99,4 +99,5 @@ export const ar: Record<string, string> = {
   'Lab benches (SVT)': 'طاولات مخبر (علوم الحياة والأرض)',
   'Sports ground / gym': 'ملعب رياضي / قاعة رياضة',
   'Technology workshop': 'ورشة تكنولوجيا',
+  'The school has not published the timetable yet. It appears here as soon as it does.': 'لم تنشر المؤسسة جدول الحصص بعد. سيظهر هنا فور نشره.',
 };
