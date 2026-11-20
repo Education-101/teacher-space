@@ -1,6 +1,5 @@
 import React from 'react';
 import { router } from 'expo-router';
-import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { t } from '../../lib/i18n';
 import LanguagePicker from '../../components/LanguagePicker';
@@ -41,12 +40,6 @@ export default function SettingsScreen() {
       <Card style={{ gap: 10 }}>
         <T bold>{t('Password')}</T>
         <Button title={t('Change my password')} kind="plain" onPress={() => router.push('/change-password')} />
-      </Card>
-
-      <Card>
-        <T size={13} muted>
-          {t('School server')}: {api.server()}
-        </T>
       </Card>
 
       <Button title={t('Sign out')} kind="danger" onPress={signOut} />

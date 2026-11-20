@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { t } from '../lib/i18n';
-import LanguagePicker from '../components/LanguagePicker';
+import LanguageSelect from '../components/LanguageSelect';
 import { Button, Card, colors, ErrorBox, Field, Row, T } from '../components/ui';
 
 /** Filled in for the demo teacher, in development builds only. */
@@ -19,14 +18,11 @@ export default function Login() {
   const [password, setPassword] = useState(DEMO?.password ?? '');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [showServer, setShowServer] = useState(false);
-  const [server, setServer] = useState(api.server());
 
   if (user) return <Redirect href="/" />;
 
   const submit = async () => {
     setBusy(true);
-    if (server !== api.server()) await api.setServer(server);
     const problem = await signIn(login.trim(), password);
     setBusy(false);
     setError(problem);
@@ -50,7 +46,7 @@ export default function Login() {
                 </T>
               </View>
             </Row>
-            <LanguagePicker compact />
+            <LanguageSelect />
           </Row>
 
           <View style={{ marginTop: 8 }}>
@@ -76,27 +72,6 @@ export default function Login() {
             <Button title={t('Sign in')} onPress={submit} busy={busy} disabled={!login.trim() || !password} />
           </Card>
 
-          <Pressable onPress={() => setShowServer(!showServer)} accessibilityRole="button">
-            <Text style={{ color: colors.muted, textAlign: 'center', fontSize: 13 }}>
-              {t('School server')}: {api.server()} {showServer ? '▴' : '▾'}
-            </Text>
-          </Pressable>
-          {showServer && (
-            <Card>
-              <Field
-                label={t('School server address')}
-                value={server}
-                onChangeText={setServer}
-                autoCapitalize="none"
-                autoCorrect={false}
-                keyboardType="url"
-                placeholder="http://192.168.1.10:4000"
-              />
-              <T size={12} muted>
-                {t('Ask your school for it. It is saved for next time.')}
-              </T>
-            </Card>
-          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

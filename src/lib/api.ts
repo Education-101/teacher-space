@@ -1,34 +1,29 @@
 import { Platform } from 'react-native';
 import { getLanguage, t } from './i18n';
-import { secret, storage } from './storage';
+import { secret } from './storage';
 
 /**
- * The Education server (the same one the desktop app uses). Its address:
- * set on the sign-in screen, else EXPO_PUBLIC_API_URL, else this computer
- * (the browser preview) or the Android emulator's view of it.
+ * The school's server (the same one the desktop app uses). Its address is
+ * built into the app: EXPO_PUBLIC_API_URL when the app is started or built
+ * (e.g. the school's internet address), else this computer for the browser
+ * preview, or the Android emulator's view of it. Users never type it.
  */
-const DEFAULT_URL =
-  process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://127.0.0.1:4000');
-const SERVER_KEY = 'server';
+const SERVER_URL = (
+  process.env.EXPO_PUBLIC_API_URL ?? (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://127.0.0.1:4000')
+).replace(/\/+$/, '');
 const TOKEN_KEY = 'token';
 
-let server = DEFAULT_URL;
+const server = SERVER_URL;
 let token: string | null = null;
 /** Called when the server says the sign-in is no longer valid. */
 let onExpired: () => void = () => undefined;
 
 export const api = {
   async load() {
-    server = (await storage.get(SERVER_KEY)) || DEFAULT_URL;
     token = await secret.get(TOKEN_KEY);
     return token;
   },
   server: () => server,
-  defaultServer: DEFAULT_URL,
-  async setServer(url: string) {
-    server = url.trim().replace(/\/+$/, '') || DEFAULT_URL;
-    await storage.set(SERVER_KEY, server);
-  },
   async setToken(value: string | null) {
     token = value;
     if (value) await secret.set(TOKEN_KEY, value);
