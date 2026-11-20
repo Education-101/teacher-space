@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useAuth } from '../lib/auth';
 import { t } from '../lib/i18n';
 import LanguageSelect from '../components/LanguageSelect';
-import { Button, Card, colors, ErrorBox, Field, Row, T } from '../components/ui';
+import { Button, Card, colors, ErrorBox, Field, KeyboardScroll, Row, T } from '../components/ui';
 
 /** Filled in for the demo teacher, in development builds only. */
 const DEMO = __DEV__ ? { login: 'teacher@demo.school', password: 'demo-password' } : null;
@@ -30,8 +30,7 @@ export default function Login() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }} keyboardShouldPersistTaps="handled">
+      <KeyboardScroll contentContainerStyle={{ padding: 20, gap: 16, flexGrow: 1 }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Row>
               <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
@@ -72,8 +71,7 @@ export default function Login() {
             <Button title={t('Sign in')} onPress={submit} busy={busy} disabled={!login.trim() || !password} />
           </Card>
 
-        </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardScroll>
     </SafeAreaView>
   );
 }

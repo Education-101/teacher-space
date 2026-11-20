@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { ScrollView } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../lib/auth';
 import { t } from '../lib/i18n';
-import { Button, Card, colors, ErrorBox, Field, T, Title } from '../components/ui';
+import { Button, Card, colors, ErrorBox, Field, KeyboardScroll, T, Title } from '../components/ui';
 
 /**
  * The first sign-in uses the password the school gave out; the person chooses
@@ -33,7 +32,7 @@ export default function ChangePassword() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }} keyboardShouldPersistTaps="handled">
+      <KeyboardScroll contentContainerStyle={{ padding: 20, gap: 16, flexGrow: 1 }}>
         <Title sub={first ? t('Welcome, {name}. Choose your own password to continue.', { name: user.name }) : undefined}>
           {t('Choose a password')}
         </Title>
@@ -60,7 +59,7 @@ export default function ChangePassword() {
             <Button title={t('Cancel')} kind="plain" onPress={() => (router.canGoBack() ? router.back() : router.replace('/settings'))} />
           )}
         </Card>
-      </ScrollView>
+      </KeyboardScroll>
     </SafeAreaView>
   );
 }

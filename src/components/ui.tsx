@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
+  ScrollViewProps,
   StyleSheet,
   Text,
   TextInput,
@@ -62,7 +66,48 @@ export const Row: React.FC<{ children: React.ReactNode; style?: ViewStyle | View
   return <View style={[{ flexDirection: row, alignItems: 'center', gap }, style]}>{children}</View>;
 };
 
-/** A scrolling page with pull-to-refresh. */
+/**
+ * A scrolling form that stays usable with the phone keyboard open: the view
+ * shrinks above the keyboard (Android apps are edge-to-edge, so the window
+ * itself no longer does), and the field being typed in is scrolled into view.
+ * (react-native-keyboard-controller would do this too, but it is not in Expo Go.)
+ */
+export const KeyboardScroll: React.FC<ScrollViewProps & { children: React.ReactNode }> = ({ children, onScroll, ...props }) => {
+  const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const offset = useRef(0);
+  useEffect(() => {
+    const sub = Keyboard.addListener('keyboardDidShow', (e) => {
+      // the field with the cursor, measured on screen against the keyboard's top
+      const input = TextInput.State.currentlyFocusedInput() as unknown as {
+        measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void;
+      } | null;
+      input?.measureInWindow?.((_x, y, _w, h) => {
+        const overlap = y + h + 24 - e.endCoordinates.screenY;
+        if (overlap > 0) ref.current?.scrollTo({ y: offset.current + overlap, animated: true });
+      });
+    });
+    return () => sub.remove();
+  }, []);
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <ScrollView
+        ref={ref}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        scrollEventThrottle={16}
+        onScroll={(e) => {
+          offset.current = e.nativeEvent.contentOffset.y;
+          onScroll?.(e);
+        }}
+        {...props}
+      >
+        {children}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+};
+
+/** A scrolling page with pull-to-refresh; fields stay above the keyboard. */
 export const Screen: React.FC<{ children: React.ReactNode; refreshing?: boolean; onRefresh?: () => void; header?: React.ReactNode }> = ({
   children,
   refreshing = false,
@@ -71,12 +116,12 @@ export const Screen: React.FC<{ children: React.ReactNode; refreshing?: boolean;
 }) => (
   <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
     {header}
-    <ScrollView
+    <KeyboardScroll
       contentContainerStyle={styles.content}
       refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} /> : undefined}
     >
       {children}
-    </ScrollView>
+    </KeyboardScroll>
   </SafeAreaView>
 );
 
