@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1039262821102",
+    "project_id": "student-parent-space",
+    "storage_bucket": "student-parent-space.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1039262821102:android:85fe1f2a9cfd0c54bd21ff",
+        "android_client_info": {
+          "package_name": "com.edumanage.family"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrB8FX-fX7xkDpPpSkcCJfJjqChB1xztU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1039262821102:android:5557f61417e5b739bd21ff",
+        "android_client_info": {
+          "package_name": "com.edumanage.teacher"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrB8FX-fX7xkDpPpSkcCJfJjqChB1xztU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

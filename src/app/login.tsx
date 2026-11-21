@@ -8,14 +8,11 @@ import { t } from '../lib/i18n';
 import LanguageSelect from '../components/LanguageSelect';
 import { Button, Card, colors, ErrorBox, Field, KeyboardScroll, Row, T } from '../components/ui';
 
-/** Filled in for the demo teacher, in development builds only. */
-const DEMO = __DEV__ ? { login: 'teacher@demo.school', password: 'demo-password' } : null;
-
 /** The teacher signs in with the account the school created. */
 export default function Login() {
   const { user, signIn } = useAuth();
-  const [login, setLogin] = useState(DEMO?.login ?? '');
-  const [password, setPassword] = useState(DEMO?.password ?? '');
+  const [login, setLogin] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
