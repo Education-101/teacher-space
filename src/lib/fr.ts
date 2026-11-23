@@ -1,5 +1,6 @@
 /** French, keyed by the English text. */
 export const fr: Record<string, string> = {
+  'Enter your password': 'Saisissez votre mot de passe',
   'Attendance taken': 'Appel fait',
   '{n} absent': '{n} absent(s)',
   '{n} late': '{n} en retard',
@@ -61,11 +62,10 @@ export const fr: Record<string, string> = {
   Lesson: 'Cours',
   Back: 'Retour',
   'Attendance is saved. You can still change it today.': "L'appel est enregistré. Vous pouvez encore le modifier aujourd'hui.",
-  'Everyone is present to start with: tap a student to mark them absent, tap again for late.':
-    'Tout le monde est présent au départ : touchez un élève pour le marquer absent, encore une fois pour en retard.',
+  'Everyone is present to start with. Tap Absent or Late under a student, then save.':
+    "Tout le monde est présent au départ. Touchez Absent ou En retard sous un élève, puis enregistrez.",
   'No students are listed in this class yet. The school adds them in the desktop app.':
     "Aucun élève n'est encore inscrit dans cette classe. L'établissement les ajoute dans l'application de bureau.",
-  'Changes the mark': 'Change la présence',
   'Sent out: {reason}': 'Exclu : {reason}',
   'Save the changes': 'Enregistrer les modifications',
   Saved: 'Enregistré',

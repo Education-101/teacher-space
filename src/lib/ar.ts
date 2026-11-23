@@ -1,5 +1,6 @@
 /** Arabic, keyed by the English text. */
 export const ar: Record<string, string> = {
+  'Enter your password': 'أدخل كلمة المرور',
   'Attendance taken': 'تمّ تسجيل الحضور',
   '{n} absent': '{n} غائب',
   '{n} late': '{n} متأخر',
@@ -60,9 +61,8 @@ export const ar: Record<string, string> = {
   Lesson: 'الحصة',
   Back: 'رجوع',
   'Attendance is saved. You can still change it today.': 'تمّ حفظ الحضور. يمكنك تعديله اليوم.',
-  'Everyone is present to start with: tap a student to mark them absent, tap again for late.': 'الجميع حاضر في البداية: المس تلميذًا لتسجيل غيابه، والمسه مرة أخرى للتأخير.',
+  'Everyone is present to start with. Tap Absent or Late under a student, then save.': 'الجميع حاضر في البداية. المس «غائب» أو «متأخر» تحت اسم التلميذ، ثم احفظ.',
   'No students are listed in this class yet. The school adds them in the desktop app.': 'لا يوجد تلاميذ مسجلون في هذا القسم بعد. تضيفهم المؤسسة من تطبيق الحاسوب.',
-  'Changes the mark': 'يغيّر الحالة',
   'Sent out: {reason}': 'مطرود: {reason}',
   'Save the changes': 'حفظ التغييرات',
   Saved: 'تمّ الحفظ',

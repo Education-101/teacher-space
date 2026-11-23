@@ -7,8 +7,7 @@ import { ltr, t, useLayout } from '../../lib/i18n';
 import type { Lesson, LessonStudent, Status } from '../../lib/types';
 import { Button, Card, colors, Empty, ErrorBox, Loading, Pill, Row, Screen, T, TopBar } from '../../components/ui';
 
-/** Tapping a student goes present → absent → late → present. */
-const NEXT: Record<Status, Status> = { PRESENT: 'ABSENT', ABSENT: 'LATE', LATE: 'PRESENT' };
+/** Each student has a Present / Absent / Late button: one tap picks the mark. */
 const LOOK: Record<Status, { label: string; color: string; bg: string; icon: 'checkmark-circle' | 'close-circle' | 'time' }> = {
   PRESENT: { label: 'Present', color: colors.green, bg: colors.greenSoft, icon: 'checkmark-circle' },
   ABSENT: { label: 'Absent', color: colors.red, bg: colors.redSoft, icon: 'close-circle' },
@@ -108,9 +107,9 @@ export default function LessonScreen() {
     load();
   }, [load]);
 
-  const toggle = (studentId: number) => {
+  const mark = (studentId: number, status: Status) => {
     if (!lesson?.canMark) return;
-    setMarks((m) => ({ ...m, [studentId]: NEXT[m[studentId] ?? 'PRESENT'] }));
+    setMarks((m) => ({ ...m, [studentId]: status }));
     setDirty(true);
     setSaved(null);
   };
@@ -162,7 +161,7 @@ export default function LessonScreen() {
               <T size={14} color={colors.primary}>
                 {lesson.taken
                   ? t('Attendance is saved. You can still change it today.')
-                  : t('Everyone is present to start with: tap a student to mark them absent, tap again for late.')}
+                  : t('Everyone is present to start with. Tap Absent or Late under a student, then save.')}
               </T>
             </Card>
           ) : (
@@ -194,38 +193,77 @@ export default function LessonScreen() {
             const status = marks[s.id] ?? 'PRESENT';
             const look = LOOK[status];
             return (
-              <Card key={s.id} style={status !== 'PRESENT' ? { borderColor: look.color } : {}}>
+              <Card key={s.id} style={[{ gap: 10 }, status !== 'PRESENT' ? { borderColor: look.color, borderWidth: 2 } : {}]}>
                 <Row style={{ justifyContent: 'space-between' }}>
+                  <View style={{ flex: 1 }}>
+                    <T bold size={17}>
+                      {s.name}
+                    </T>
+                    {s.exclusion && (
+                      <T size={13} color={colors.orange}>
+                        {t('Sent out: {reason}', { reason: s.exclusion.reason })}
+                      </T>
+                    )}
+                  </View>
+                  {!lesson.canMark && <Pill label={t(look.label)} color={look.color} bg={look.bg} />}
+                </Row>
+
+                {lesson.canMark && (
+                  // one tap on the mark itself: big labelled buttons, no cycling
+                  <View accessibilityRole="radiogroup" style={{ flexDirection: row, gap: 8 }}>
+                    {(['PRESENT', 'ABSENT', 'LATE'] as const).map((option) => {
+                      const on = status === option;
+                      const o = LOOK[option];
+                      return (
+                        <Pressable
+                          key={option}
+                          accessibilityRole="radio"
+                          accessibilityState={{ checked: on }}
+                          accessibilityLabel={`${s.name}: ${t(o.label)}`}
+                          onPress={() => mark(s.id, option)}
+                          style={({ pressed }) => ({
+                            flex: 1,
+                            minHeight: 52,
+                            borderRadius: 12,
+                            borderWidth: 2,
+                            borderColor: on ? o.color : colors.line,
+                            backgroundColor: on ? o.color : '#fff',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 2,
+                            opacity: pressed ? 0.75 : 1,
+                          })}
+                        >
+                          <Ionicons name={o.icon} size={22} color={on ? '#fff' : o.color} />
+                          <Text style={{ fontSize: 14, fontWeight: '700', color: on ? '#fff' : o.color }}>{t(o.label)}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                )}
+
+                {lesson.canMark && !s.exclusion && sendingOut !== s.id && (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={`${s.name}: ${t(look.label)}`}
-                    accessibilityHint={lesson.canMark ? t('Changes the mark') : undefined}
-                    onPress={() => toggle(s.id)}
-                    style={{ flexDirection: row, alignItems: 'center', gap: 10, flex: 1 }}
+                    accessibilityLabel={t('Send {name} out of class', { name: s.name })}
+                    onPress={() => setSendingOut(s.id)}
+                    style={({ pressed }) => ({
+                      flexDirection: row,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 6,
+                      minHeight: 44,
+                      borderRadius: 12,
+                      borderWidth: 1,
+                      borderColor: '#FED7AA',
+                      backgroundColor: colors.orangeSoft,
+                      opacity: pressed ? 0.75 : 1,
+                    })}
                   >
-                    <Ionicons name={look.icon} size={28} color={look.color} />
-                    <View style={{ flex: 1 }}>
-                      <T bold>{s.name}</T>
-                      {s.exclusion && (
-                        <T size={12} color={colors.orange}>
-                          {t('Sent out: {reason}', { reason: s.exclusion.reason })}
-                        </T>
-                      )}
-                    </View>
-                    <Pill label={t(look.label)} color={look.color} bg={look.bg} />
+                    <Ionicons name="exit-outline" size={20} color={colors.orange} />
+                    <Text style={{ fontSize: 14, fontWeight: '700', color: colors.orange }}>{t('Send out')}</Text>
                   </Pressable>
-                  {lesson.canMark && !s.exclusion && sendingOut !== s.id && (
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={t('Send {name} out of class', { name: s.name })}
-                      onPress={() => setSendingOut(s.id)}
-                      hitSlop={8}
-                      style={{ padding: 6 }}
-                    >
-                      <Ionicons name="exit-outline" size={22} color={colors.orange} />
-                    </Pressable>
-                  )}
-                </Row>
+                )}
                 {sendingOut === s.id && <SendOut student={s} onSend={(reason, note) => sendOut(s.id, reason, note)} onCancel={() => setSendingOut(null)} />}
               </Card>
             );

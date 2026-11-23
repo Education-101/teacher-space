@@ -63,7 +63,7 @@ export default function Login() {
               keyboardType="email-address"
               textContentType="username"
             />
-            <Field label={t('Password')} value={password} onChangeText={setPassword} secureTextEntry textContentType="password" onSubmitEditing={submit} />
+            <Field label={t('Password')} placeholder={t('Enter your password')} value={password} onChangeText={setPassword} secureTextEntry textContentType="password" onSubmitEditing={submit} />
             <ErrorBox message={error} />
             <Button title={t('Sign in')} onPress={submit} busy={busy} disabled={!login.trim() || !password} />
           </Card>
