@@ -42,12 +42,13 @@ export default function ChangePassword() {
               label={first ? t('Password from the school') : t('Current password')}
               value={current}
               onChangeText={setCurrent}
+              placeholder={t('Password')}
               secureTextEntry
               autoCapitalize="none"
             />
           )}
-          <Field label={t('New password')} value={next} onChangeText={setNext} secureTextEntry textContentType="newPassword" />
-          <Field label={t('New password again')} value={again} onChangeText={setAgain} secureTextEntry onSubmitEditing={submit} />
+          <Field label={t('New password')} placeholder={t('At least 8 characters')} value={next} onChangeText={setNext} secureTextEntry textContentType="newPassword" />
+          <Field label={t('New password again')} placeholder={t('Type it again')} value={again} onChangeText={setAgain} secureTextEntry onSubmitEditing={submit} />
           <T size={12} muted>
             {t('At least 8 characters.')}
           </T>

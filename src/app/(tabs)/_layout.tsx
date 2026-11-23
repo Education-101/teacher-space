@@ -23,8 +23,8 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        // in Arabic the bar reads right to left
-        tabBarStyle: { backgroundColor: colors.card, direction: rtl ? 'rtl' : 'ltr' },
+        // the same order in every language (Arabic too): what people learn stays put
+        tabBarStyle: { backgroundColor: colors.card, direction: 'ltr' },
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('My lessons'), tabBarIcon: icon('today-outline') }} />

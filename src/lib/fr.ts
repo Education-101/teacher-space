@@ -1,5 +1,9 @@
 /** French, keyed by the English text. */
 export const fr: Record<string, string> = {
+  'Show password': 'Afficher le mot de passe',
+  'Hide password': 'Masquer le mot de passe',
+  'At least 8 characters': 'Au moins 8 caractères',
+  'Type it again': 'Retapez-le',
   'Enter your password': 'Saisissez votre mot de passe',
   'Attendance taken': 'Appel fait',
   '{n} absent': '{n} absent(s)',

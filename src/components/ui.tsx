@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Keyboard,
@@ -17,7 +17,8 @@ import {
   ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLayout } from '../lib/i18n';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { t, useLayout } from '../lib/i18n';
 
 export const colors = {
   bg: '#F3F5F9',
@@ -188,14 +189,35 @@ export const Button: React.FC<{ title: string; onPress: () => void; disabled?: b
   </Pressable>
 );
 
-export const Field: React.FC<TextInputProps & { label: string }> = ({ label, style, ...props }) => {
-  const { start } = useLayout();
+/** A labelled text field; password fields get an eye button to show what was typed. */
+export const Field: React.FC<TextInputProps & { label: string }> = ({ label, style, secureTextEntry, ...props }) => {
+  const { start, rtl } = useLayout();
+  const [hidden, setHidden] = useState(true);
+  const password = !!secureTextEntry;
   return (
     <View style={{ gap: 6 }}>
       <T size={13} bold muted>
         {label}
       </T>
-      <TextInput placeholderTextColor={colors.faint} {...props} style={[styles.input, { textAlign: start }, style]} />
+      <View style={{ justifyContent: 'center' }}>
+        <TextInput
+          placeholderTextColor={colors.faint}
+          {...props}
+          secureTextEntry={password && hidden}
+          style={[styles.input, { textAlign: start }, password && (rtl ? { paddingLeft: 48 } : { paddingRight: 48 }), style]}
+        />
+        {password && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={hidden ? t('Show password') : t('Hide password')}
+            onPress={() => setHidden((h) => !h)}
+            hitSlop={8}
+            style={[{ position: 'absolute', padding: 8 }, rtl ? { left: 6 } : { right: 6 }]}
+          >
+            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={22} color={colors.muted} />
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 };
